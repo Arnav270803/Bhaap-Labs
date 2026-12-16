@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" style="background-color: #141311; color-scheme: dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +8,8 @@
       name="description"
       content="Eight vegetarian momos, steamed to order in Palam, New Delhi. Protein is estimated per plate of six. Whole-grain wrappers, nothing deep-fried."
     />
-    <meta name="theme-color" content="#F4F1EA" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#141311" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -47,17 +47,18 @@
     <script>
       (function () {
         var key = "bhaap-theme";
-        var theme = "light";
+        var theme = "dark";
         try {
           var stored = localStorage.getItem(key);
           if (stored === "light" || stored === "dark") theme = stored;
-          else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
         } catch (e) {}
         var root = document.documentElement;
+        var color = theme === "dark" ? "#141311" : "#F4F1EA";
         root.setAttribute("data-theme", theme);
         root.style.colorScheme = theme;
+        root.style.backgroundColor = color;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#141311" : "#F4F1EA");
+        if (meta) meta.setAttribute("content", color);
         var preload = document.createElement("link");
         preload.rel = "preload";
         preload.as = "image";

@@ -37,7 +37,7 @@ npm run dev
 
 ## Theme
 
-The first paint reads `localStorage` key `bhaap-theme`, then `prefers-color-scheme`. The inline script in `index.html` and `themeStorageKey` in `src/config.ts` must stay in sync. The toggle writes the choice back to `localStorage`. Dark mode swaps the Brass palette and the `d-*` photographs. The layout stays the same.
+First-time visitors get the dark Brass theme. A saved choice in `localStorage` key `bhaap-theme` wins over that default, including an explicit light choice. The operating system colour scheme is not consulted. The inline script in `index.html` and `themeStorageKey` in `src/config.ts` must stay in sync, and the dark hex in that script must match `themeColor.dark`. The toggle writes the choice back to `localStorage`. Dark mode swaps the Brass palette and the `d-*` photographs. The layout stays the same.
 
 ## Images
 
