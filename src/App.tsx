@@ -1,18 +1,30 @@
-import { motion } from 'motion/react'
+import { Boxes } from "./components/Boxes.tsx";
+import { Footer } from "./components/Footer.tsx";
+import { Header } from "./components/Header.tsx";
+import { Hero } from "./components/Hero.tsx";
+import { MenuSection } from "./components/Menu.tsx";
+import { Method } from "./components/Method.tsx";
+import { Order } from "./components/Order.tsx";
+import { Stats } from "./components/Stats.tsx";
 
-function App() {
+export default function App() {
   return (
-    <main className="flex min-h-svh items-center justify-center">
-      <motion.h1
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="text-4xl font-semibold tracking-tight"
-      >
-        Bhaap Labs
-      </motion.h1>
-    </main>
-  )
+    <>
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
+      <div id="top" className="theme-fade mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16 xl:px-24">
+        <Header />
+        <main id="content" tabIndex={-1}>
+          <Hero />
+          <Stats />
+          <MenuSection />
+          <Method />
+          <Boxes />
+          <Order />
+        </main>
+        <Footer />
+      </div>
+    </>
+  );
 }
-
-export default App

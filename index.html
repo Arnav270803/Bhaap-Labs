@@ -3,7 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bhaap Labs</title>
+    <title>Bhaap Labs — Steam, measured.</title>
+    <meta
+      name="description"
+      content="Eight vegetarian momos, steamed to order in Palam, New Delhi. Protein is estimated per plate of six. Whole-grain wrappers, nothing deep-fried."
+    />
+    <meta name="theme-color" content="#F4F1EA" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:site_name" content="Bhaap Labs" />
+    <meta property="og:title" content="Bhaap Labs — Steam, measured." />
+    <meta
+      property="og:description"
+      content="Eight vegetarian momos, steamed to order in Palam, New Delhi. Protein is estimated per plate of six."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bhaap Labs — Steam, measured. A bamboo steamer of momos." />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bhaap Labs — Steam, measured." />
+    <meta
+      name="twitter:description"
+      content="Eight vegetarian momos, steamed to order in Palam, New Delhi. Protein is estimated per plate of six."
+    />
+    <meta name="twitter:image" content="/og.jpg" />
+    <meta name="twitter:image:alt" content="Bhaap Labs — Steam, measured. A bamboo steamer of momos." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FoodEstablishment",
+        "name": "Bhaap Labs",
+        "servesCuisine": ["Vegetarian momos", "Vegan momos"],
+        "areaServed": "Palam, New Delhi",
+        "description": "Vegetarian steamed momos from a home kitchen in Palam, New Delhi. Protein is estimated per plate of six."
+      }
+    </script>
+    <script>
+      (function () {
+        var key = "bhaap-theme";
+        var theme = "light";
+        try {
+          var stored = localStorage.getItem(key);
+          if (stored === "light" || stored === "dark") theme = stored;
+          else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+        } catch (e) {}
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#141311" : "#F4F1EA");
+        var preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "image";
+        preload.type = "image/avif";
+        preload.setAttribute("fetchpriority", "high");
+        preload.href = theme === "dark" ? "/media/hero-dark-1280.avif" : "/media/hero-light-1280.avif";
+        document.head.appendChild(preload);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
